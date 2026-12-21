@@ -1,0 +1,35 @@
+#pragma once
+
+extern bool sospechka;
+extern bool otchet;
+extern float glavtemp;
+extern float glavtempsravnenie;
+extern bool ledsos;
+extern bool durationactive;
+extern unsigned long time;
+extern unsigned long ledstart;
+extern bool allowNewCycle;
+extern int maxzmeitemp;
+extern int vvod;
+extern int maxgradusnik;
+extern bool nastroiactive;
+extern int position;
+extern float celsiusgradusnik;
+extern float celsiuscube;
+extern float celsiusverh;
+extern int maxcube;
+extern float lastCelsius, lastCelsius1, lastCelsius2, lastCelsius3;
+extern bool lastSospechka;
+extern int lastPosition;
+extern int procentotbor;
+extern bool voda;
+extern float deltat;
+extern int timeotbora;
+extern int timestabilization;
+extern unsigned long timerotbortela;
+extern unsigned long startTimeotboratela;
+extern unsigned long timerotborgol;
+extern unsigned long startTimeotboragol;
+extern bool vodaVkluchena;
+extern int countpechka;
+extern bool flagotkl;
