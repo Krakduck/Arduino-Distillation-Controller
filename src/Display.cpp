@@ -2,6 +2,12 @@
 #include "Hardware.h"
 #include "State.h"
 
+unsigned long timerotbortela =0;
+static unsigned long startTimeotboratela = 0;
+unsigned long timerotborgol = 0;
+static unsigned long startTimeotboragol = 0;
+bool vodaVkluchena = false; 
+
 void otrisovkavoda() {
     // Если вода ВКЛЮЧЕНА и температура превысила максимум - ВЫКЛЮЧАЕМ
     if (vodaVkluchena && celsiusverh > maxzmeitemp || !voda) {
@@ -30,18 +36,18 @@ void otrisovkavoda() {
         vodaVkluchena = true; // устанавливаем флаг
     }
     // Если вода УЖЕ ВКЛЮЧЕНА - просто поддерживаем состояние
-    else if (vodaVkluchena) {
-        display.drawLine(125, 30, 111, 50, ILI9341_BLUE);//змеевик
-        display.drawLine(125, 35, 115, 50, ILI9341_BLUE);
-        display.drawLine(111, 50, 125, 75, ILI9341_BLUE);
-        display.drawLine(115, 50, 125, 70, ILI9341_BLUE);
-        display.drawRect(125, 30, 10, 5, ILI9341_BLUE);
-        display.drawRect(125, 70, 10, 5, ILI9341_BLUE);
-        digitalWrite(6, LOW);
-    }
+    //else if (vodaVkluchena) {
+    //    display.drawLine(125, 30, 111, 50, ILI9341_BLUE);
+    //    display.drawLine(125, 35, 115, 50, ILI9341_BLUE);
+    //    display.drawLine(111, 50, 125, 75, ILI9341_BLUE);
+    //    display.drawLine(115, 50, 125, 70, ILI9341_BLUE);
+    //    display.drawRect(125, 30, 10, 5, ILI9341_BLUE);
+    //    display.drawRect(125, 70, 10, 5, ILI9341_BLUE);
+    //    digitalWrite(6, LOW);
+    //}
     // Во всех остальных случаях - вода выключена
     else {
-        display.drawLine(125, 30, 111, 50, ILI9341_WHITE);//змеевик
+        display.drawLine(125, 30, 111, 50, ILI9341_WHITE);
         display.drawLine(125, 35, 115, 50, ILI9341_WHITE);
         display.drawLine(111, 50, 125, 75, ILI9341_WHITE);
         display.drawLine(115, 50, 125, 70, ILI9341_WHITE);
@@ -82,49 +88,45 @@ void vodaverh() {
 
 void vivodpokazanigolov(){
   display.fillRect(0,31,91,30,ILI9341_BLACK);
-  if(!nastroiactive){
-    if (startTimeotboragol == 0) {
-    startTimeotboragol = millis();
-    }
-    timerotborgol = millis() - startTimeotboragol;
-    display.setCursor(0,31);
-    display.setTextColor(ILI9341_GREEN);
-    display.setTextSize(2);
-    display.print("goL ");
-    display.print(timerotborgol/3600000);
-    display.print(":");
-    display.println(timerotborgol/60000);
-    display.fillRect(0,62,91,30,ILI9341_BLACK);
-    display.setCursor(0,62);
-    display.setTextColor(ILI9341_GREEN);
-    display.setTextSize(2);
-    display.print("otb%:");
-    display.println(procentotbor/30);
+  if (startTimeotboragol == 0) {
+  startTimeotboragol = millis();
   }
+  timerotborgol = millis() - startTimeotboragol;
+  display.setCursor(0,31);
+  display.setTextColor(ILI9341_GREEN);
+  display.setTextSize(2);
+  display.print("goL ");
+  display.print(timerotborgol/3600000);
+  display.print(":");
+  display.println(timerotborgol/60000);
+  display.fillRect(0,62,91,30,ILI9341_BLACK);
+  display.setCursor(0,62);
+  display.setTextColor(ILI9341_GREEN);
+  display.setTextSize(2);
+  display.print("otb%:");
+  display.println(procentotbor/30);
 }
 
 void vivodpokazanitela(){
   display.fillRect(0,0,91,30,ILI9341_BLACK);
-  if(!nastroiactive){
-    if (startTimeotboratela == 0) {
-    startTimeotboratela = millis();
-    }
-    timerotbortela = millis() - startTimeotboratela;
-    display.setCursor(0,0);
-    display.setTextColor(ILI9341_GREEN);
-    display.setTextSize(2);
-    display.println(glavtemp);
-    display.print("teL ");
-    display.print(timerotbortela/3600000); //3600000
-    display.print(":");
-    display.println(timerotbortela/60000);//60000
-    display.fillRect(0,62,91,30,ILI9341_BLACK);
-    display.setCursor(0,62);
-    display.setTextColor(ILI9341_GREEN);
-    display.setTextSize(2);
-    display.print("otb%:");
-    display.println(procentotbor/30);
+  if (startTimeotboratela == 0) {
+  startTimeotboratela = millis();
   }
+  timerotbortela = millis() - startTimeotboratela;
+  display.setCursor(0,0);
+  display.setTextColor(ILI9341_GREEN);
+  display.setTextSize(2);
+  display.println(glavtemp);
+  display.print("teL ");
+  display.print(timerotbortela/3600000);
+  display.print(":");
+  display.println(timerotbortela/60000);
+  display.fillRect(0,62,91,30,ILI9341_BLACK);
+  display.setCursor(0,62);
+  display.setTextColor(ILI9341_GREEN);
+  display.setTextSize(2);
+  display.print("otb%:");
+  display.println(procentotbor/30);
 }
 
 void pechka() {
@@ -133,7 +135,7 @@ void pechka() {
       digitalWrite(7,LOW);
     } else {
       display.drawRect(84, 300, 70, 20, ILI9341_WHITE);
-      digitalWrite(7,HIGH);
+      digitalWrite(7,HIGH); //вынести в main
     }
 }
 

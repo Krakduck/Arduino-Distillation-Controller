@@ -3,9 +3,14 @@
 #include "State.h"
 #include "Display.h"
 
+float glavtemp = 10000;
+unsigned long ledstart = 0; 
+float glavtemp = 10000;
+bool otchet = false;
+
 void miganie() {
   // Логика активации мигания
-  if (celsiusgradusnik >= maxgradusnik && !otchet && !durationactive && allowNewCycle) { //70 vmesto 35
+  if (!otchet && !durationactive && allowNewCycle) { 
     otchet = true;
     time = millis();
     Serial.println("Начало ожидания 20м"); 
@@ -14,23 +19,17 @@ void miganie() {
     display.setTextColor(ILI9341_GREEN);
     display.setTextSize(2);
     display.print("stab:");
-    display.println((millis() - time)/60000);//////////////////////////
+    display.println((millis() - time)/1200000);
   }
   // Активация через 500мс
-  if (otchet && (millis() - time >= timestabilization*60000) && !durationactive) {  //таймер на 20 минут (1200000)
+  if (otchet && (millis() - time >= timestabilization*1200000) && !durationactive) {  //таймер на 20 минут (1200000)
     otchet = false;
     durationactive = true;
-    ledsos = true;
     ledstart = millis();
     digitalWrite(5, LOW);
     allowNewCycle = false;
     Serial.println("Начало мигания");  
-    //display.fillRect(0,62,91,30,ILI9341_BLACK);
-    //display.setCursor(0,62);
-    //display.setTextColor(ILI9341_GREEN);
-    //display.setTextSize(2);
-    //display.print("otb%:");
-    //display.println(procentotbor/30);////////////////////////////////////////////////
+
   }
   // Логика мигания
   if (durationactive) {
@@ -41,7 +40,7 @@ void miganie() {
     } 
     else {
         static bool processPaused = false;
-        static unsigned long pauseStartTime = 0;
+        static unsigned long pauseStartTime = 0; //что такое static и зачем?
         static unsigned long tempOkTime = 0;
         static bool waitingForStableTemp = false;
         

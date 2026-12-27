@@ -4,14 +4,17 @@
 #include "Process.h"
 #include "Input.h"
 
+bool lastnastroiactive = false;
+int lastprocentotbor = 200;
+bool lastdurationacive = false;
+
 void setup() {
   display.begin();
-  display.setRotation(0);  // Ориентация экрана
+  display.setRotation(0);  
   display.fillScreen(ILI9341_BLACK);
   pinMode(A0, INPUT);
   pinMode(A1, INPUT);
   pinMode(A2, INPUT);
-  pinMode(45, INPUT);
   pinMode(3,INPUT);
   Serial.begin(9600);
   pinMode(7,OUTPUT);
@@ -22,23 +25,7 @@ void setup() {
 void loop() {
   char customKey = customKeypad.getKey();
   if (customKey) {
-    int number = customKey - '0';
-    Serial.println(customKey);
     vvodogranichenia(customKey);
-    if (number == 17) {
-      position --;
-    }
-    if (number == 18) {
-      position++;
-    }
-    if (number == 20) {
-      display.fillScreen(ILI9341_BLACK);
-      nastroiactive = !nastroiactive;
-    }
-    if (number == 19) {
-      sospechka = !sospechka; 
-      countpechka++;////////////
-    }
   }
 
   int sum = 0;
@@ -60,18 +47,9 @@ void loop() {
   float noroundcelsiusverh = 1.0/(1.0/298.15 + 1.0/3950.0 * log((100000.0 * (sum2 / 50) / (1023.0 - (sum2 / 50)))/100000.0)) - 272.50;
   celsiusverh = round(noroundcelsiusverh*10)/10.0;
 
-  int knopka = digitalRead(45);
-
-  //if (celsiusverh > maxzmeitemp ) {//maxzmeitemp
-    //sospechka = false; //если температура воды вверху больше сорока, то отключить печку
-  //}
-
-  // Сброс разрешения на новый цикл для отсчета при падении температуры ниже 70
-  if (celsiusgradusnik < maxgradusnik) {
+  if (celsiusgradusnik < maxgradusnik) { //возможно вынсти из этого файла
     allowNewCycle = true;
   }
-
-  //digitalWrite(5,HIGH);
 
   if (position > 5) {
     position = 0;
@@ -81,27 +59,37 @@ void loop() {
     position = 5;
   }
 
-  if (glavtemp > glavtempsravnenie){
-    Serial.println("отбор выключен");
-  }
-
   if(procentotbor == 0 || celsiuscube == 100 || celsiusverh > maxzmeitemp||flagotkl){
     sospechka = false;
     voda = false;
     durationactive = false;
   }
 
-  //Serial.println(countpechka%2);
-  //Serial.println(countpechka);
-  miganie();
+  if( celsiusgradusnik>=maxgradusnik){
+    miganie();
+  }
+
   if (!nastroiactive) {
+    if (lastnastroiactive != nastroiactive){
+      drawStaticElements();
+      lastnastroiactive = nastroiactive;
+    }
+    
+    if (lastSospechka != sospechka){
+      pechka();
+      lastSospechka = sospechka;
+    }
+
+    if (lastprocentotbor != procentotbor && lastdurationacive != durationactive){
+      drawOtbor();
+      lastprocentotbor = procentotbor;
+      lastdurationacive = durationactive;
+    }
+
     gradusnik();
     cube();
     vodaverh();
-    drawStaticElements();
-    pechka();
     otrisovkavoda();
-    drawOtbor();
   }
   else {
     nastroiky(position);

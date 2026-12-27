@@ -2,32 +2,46 @@
 #include "State.h"
 #include "Hardware.h"
 
+int vvod;
+
 void vvodogranichenia(char key) {
-  if (key >= '0' && key <= '9') {
-    vvod = vvod * 10 + (key - '0');
+switch (key){
+  case '0':case '1':case '2': case '3': case '4':case '5':case '6':case '7':case '8':case '9':
+    vvod = vvod * 10 + (key - '0'); break;
+  case 'A':
+    position --; break;
+  case 'B':
+    position++; break;
+  case 'C':
+    sospechka = !sospechka; break;
+  case 'D':
+    display.fillScreen(ILI9341_BLACK);
+    nastroiactive = !nastroiactive; break;
+  case '*':
+    vvod =0; break;
+  case '#':
+    swtch(position); break;
+
+  default: break;
   }
-  else if (key == '*') { // Сброс ввода
+}
+
+void swtch(int position){
+  switch (position) {
+    case 0:
+      maxzmeitemp = vvod; break;
+    case 1:
+      maxgradusnik = vvod; break;
+    case 2:
+      maxcube = vvod; break;
+    case 3:
+      deltat = vvod/10.0; break;
+    case 4:
+      timeotbora = vvod; break;
+    case 5:
+      timestabilization = vvod; break;
+
+    default: break;
+  }
     vvod = 0;
-  }
-  else if (key == '#') {
-    if (position == 0) {
-      maxzmeitemp = vvod;
-    }                   // Подтверждение числа
-    if (position == 1) {
-      maxgradusnik = vvod;
-    }
-    if(position ==2){
-      maxcube = vvod;
-    }
-    if(position ==3){
-      deltat = vvod/10.0;
-    }
-    if(position ==4){
-      timeotbora = vvod;
-    }
-    if(position ==5){
-      timestabilization = vvod;
-    }
-    vvod = 0;
-  }
 }

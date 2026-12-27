@@ -1,16 +1,10 @@
 #include "State.h"
 
 bool sospechka = false;
-bool otchet = false;
-float glavtemp = 10000;
-float glavtempsravnenie =10000;
-bool ledsos = false;
 bool durationactive = false;
-unsigned long time;
-unsigned long ledstart = 0;  // Добавляем инициализацию
-bool allowNewCycle = true; // Разрешение на новый цикл
+unsigned long ledstart = 0;  
+bool allowNewCycle = true; 
 int maxzmeitemp = 200;
-int vvod;
 int maxgradusnik = 200;
 bool nastroiactive = false;
 int position = 0;
@@ -26,10 +20,4 @@ bool voda = true;
 float deltat=0;
 int timeotbora =0;
 int timestabilization = 0;
-unsigned long timerotbortela =0;
-unsigned long startTimeotboratela = 0;
-unsigned long timerotborgol = 0;
-unsigned long startTimeotboragol = 0;
-bool vodaVkluchena = false; // глобальная переменная-флаг
-int countpechka = 0;
 bool flagotkl = false;
