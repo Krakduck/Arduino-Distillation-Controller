@@ -4,9 +4,9 @@
 #include "Process.h"
 #include "Input.h"
 
-bool lastnastroiactive = false;
-unsigned int lastprocentotbor = 200;
-bool lastdurationacive = false;
+bool lastnastroiactive = true;
+unsigned int lastprocentotbor = 0;
+bool lastdurationacive = true;
 
 void setup() {
   display.begin();
@@ -80,7 +80,7 @@ void loop() {
       lastSospechka = sospechka;
     }
 
-    if (lastprocentotbor != procentotbor && lastdurationacive != durationactive){
+    if (lastprocentotbor != procentotbor || lastdurationacive != durationactive){
       drawOtbor();
       lastprocentotbor = procentotbor;
       lastdurationacive = durationactive;

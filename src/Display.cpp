@@ -140,6 +140,7 @@ void pechka() {
 }
 
 void nastroiky(int pozicia) {
+  display.fillScreen(ILI9341_BLACK);
   if (pozicia != lastPosition ) {
     display.fillScreen(ILI9341_BLACK);
     if (pozicia == 0) {

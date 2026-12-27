@@ -1,6 +1,7 @@
 #include "Input.h"
 #include "State.h"
 #include "Hardware.h"
+#include "Display.h"
 
 int vvod =0;
 
@@ -15,12 +16,11 @@ switch (key){
   case 'C':
     sospechka = !sospechka; break;
   case 'D':
-    display.fillScreen(ILI9341_BLACK);
     nastroiactive = !nastroiactive; break;
   case '*':
     vvod =0; break;
   case '#':
-    swtch(position); break;
+    swtch(position); nastroiky(position); break;
 
   default: break;
   }
