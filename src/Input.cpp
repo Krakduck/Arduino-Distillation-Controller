@@ -2,7 +2,7 @@
 #include "State.h"
 #include "Hardware.h"
 
-int vvod;
+int vvod =0;
 
 void vvodogranichenia(char key) {
 switch (key){

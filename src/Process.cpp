@@ -5,8 +5,8 @@
 
 float glavtemp = 10000;
 unsigned long ledstart = 0; 
-float glavtemp = 10000;
 bool otchet = false;
+unsigned long time = 0; 
 
 void miganie() {
   // Логика активации мигания

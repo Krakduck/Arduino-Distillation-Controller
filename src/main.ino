@@ -5,7 +5,7 @@
 #include "Input.h"
 
 bool lastnastroiactive = false;
-int lastprocentotbor = 200;
+unsigned int lastprocentotbor = 200;
 bool lastdurationacive = false;
 
 void setup() {

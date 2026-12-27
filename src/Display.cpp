@@ -3,14 +3,14 @@
 #include "State.h"
 
 unsigned long timerotbortela =0;
-static unsigned long startTimeotboratela = 0;
 unsigned long timerotborgol = 0;
+static unsigned long startTimeotboratela = 0;
 static unsigned long startTimeotboragol = 0;
 bool vodaVkluchena = false; 
 
 void otrisovkavoda() {
     // Если вода ВКЛЮЧЕНА и температура превысила максимум - ВЫКЛЮЧАЕМ
-    if (vodaVkluchena && celsiusverh > maxzmeitemp || !voda) {
+    if ((vodaVkluchena && celsiusverh > maxzmeitemp) || (!voda)) {
         // Выключаем воду
         display.drawLine(125, 30, 111, 50, ILI9341_WHITE);//змеевик
         display.drawLine(125, 35, 115, 50, ILI9341_WHITE);
