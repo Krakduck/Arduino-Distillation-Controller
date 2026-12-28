@@ -49,7 +49,7 @@ void loop() {
     durationactive = false;
   }
 
-  if( celsiusgradusnik>=maxgradusnik){
+  if( celsiusgradusnik>=maxgradusnik && allowNewCycle){ 
     miganie();
   }
 

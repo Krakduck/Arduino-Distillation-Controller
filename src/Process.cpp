@@ -10,7 +10,7 @@ unsigned long time = 0;
 
 void miganie() {
   // Логика активации мигания
-  if (!otchet && !durationactive && allowNewCycle) { 
+  if (!otchet && !durationactive) { 
     otchet = true;
     time = millis();
     Serial.println("Начало ожидания 20м"); 
