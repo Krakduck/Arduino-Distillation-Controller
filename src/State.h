@@ -1,18 +1,18 @@
 #pragma once
+#include <stdint.h>
 
 extern bool sospechka;
 extern float glavtemp;
 extern bool durationactive;
 extern bool allowNewCycle;
-extern int maxzmeitemp;
-extern int maxgradusnik;
+extern uint8_t maxzmeitemp;
+extern uint8_t maxgradusnik;
 extern bool nastroiactive;
-extern int position;
+extern uint8_t position;
 extern float celsiusgradusnik;
 extern float celsiuscube;
 extern float celsiusverh;
-extern int maxcube;
-extern float lastCelsius, lastCelsius1, lastCelsius2, lastCelsius3;
+extern uint8_t maxcube;
 extern bool lastSospechka;
 extern int lastPosition;
 extern unsigned int procentotbor;
