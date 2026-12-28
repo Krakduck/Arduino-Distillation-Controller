@@ -3,27 +3,32 @@
 #include "Hardware.h"
 #include "Display.h"
 
-int vvod =0;
+uint16_t vvod =0;
 
 void vvodogranichenia(char key) {
-switch (key){
-  case '0':case '1':case '2': case '3': case '4':case '5':case '6':case '7':case '8':case '9':
-    vvod = vvod * 10 + (key - '0'); break;
-  case 'A':
-    position --; break;
-  case 'B':
-    position++; break;
-  case 'C':
-    sospechka = !sospechka; break;
-  case 'D':
-    nastroiactive = !nastroiactive; break;
-  case '*':
-    vvod =0; break;
-  case '#':
-    swtch(position); nastroiky(position); break;
+  switch (key){
+    case '0':case '1':case '2': case '3': case '4':case '5':case '6':case '7':case '8':case '9':
+      if ((vvod * 10 + (key - '0'))<=UINT16_MAX){
+        vvod = vvod * 10 + (key - '0'); break;
+      }
+      else{
+        vvod =0;
+      }
+    case 'A':
+      position --; break;
+    case 'B':
+      position++; break;
+    case 'C':
+      sospechka = !sospechka; break;
+    case 'D':
+      nastroiactive = !nastroiactive; break;
+    case '*':
+      vvod =0; break;
+    case '#':
+      swtch(position); nastroiky(position); break;
 
-  default: break;
-  }
+    default: break;
+    }
 }
 
 void swtch(int position){
