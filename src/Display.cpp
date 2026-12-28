@@ -141,103 +141,94 @@ void pechka() {
 
 void nastroiky(int pozicia) {
   display.fillScreen(ILI9341_BLACK);
-  if (pozicia != lastPosition ) {
-    display.fillScreen(ILI9341_BLACK);
-    if (pozicia == 0) {
-      display.fillRect(0, 0, 240, 53, ILI9341_WHITE);
-      display.setTextColor(ILI9341_BLACK);
-      display.setCursor(5, 0);
-      display.setTextSize(2);
-      display.print("t ohlajdenie:");
-      display.println(maxzmeitemp);
-    } else {
-      display.fillRect(0, 0, 240, 53, ILI9341_BLACK);
-      display.setTextColor(ILI9341_WHITE);
-      display.setCursor(5, 0);
-      display.print("t ohlajdenie:");
-      display.println(maxzmeitemp);
+  if (pozicia == 0) {
+    display.fillRect(0, 0, 240, 53, ILI9341_WHITE);
+    display.setTextColor(ILI9341_BLACK);
+    display.setCursor(5, 0);
+    display.setTextSize(2);
+    display.print("t ohlajdenie:");
+    display.println(maxzmeitemp);
+  } else {
+    display.fillRect(0, 0, 240, 53, ILI9341_BLACK);
+    display.setTextColor(ILI9341_WHITE);
+    display.setCursor(5, 0);
+    display.print("t ohlajdenie:");
+    display.println(maxzmeitemp);
+  }
+  if (pozicia == 1) {
+    display.fillRect(0, 53, 240, 106, ILI9341_WHITE);
+    display.setTextColor(ILI9341_BLACK);
+    display.setCursor(5, 53);
+    display.setTextSize(2);
+    display.print("t otbora:");
+    display.println(maxgradusnik);
+  } else {
+    display.fillRect(0, 53, 240, 106, ILI9341_BLACK);
+    display.setTextColor(ILI9341_WHITE);
+    display.setCursor(5, 53);
+    display.setTextSize(2);
+    display.print("t otbora:");
+    display.println(maxgradusnik);
+  }
+  if (pozicia == 2) {
+    display.fillRect(0, 106, 240, 159, ILI9341_WHITE);
+    display.setTextColor(ILI9341_BLACK);
+    display.setCursor(5, 106);
+    display.setTextSize(2);
+    display.print("t cube:");
+    display.println(maxcube);
+  } else {
+    display.fillRect(0, 106, 240, 159, ILI9341_BLACK);
+    display.setTextColor(ILI9341_WHITE);
+    display.setCursor(5, 106);
+    display.setTextSize(2);
+    display.print("t cube:");
+    display.println(maxcube);    
     }
-
-    if (pozicia == 1) {
-      display.fillRect(0, 53, 240, 106, ILI9341_WHITE);
-      display.setTextColor(ILI9341_BLACK);
-      display.setCursor(5, 53);
-      display.setTextSize(2);
-      display.print("t otbora:");
-      display.println(maxgradusnik);
-    } else {
-      display.fillRect(0, 53, 240, 106, ILI9341_BLACK);
-      display.setTextColor(ILI9341_WHITE);
-      display.setCursor(5, 53);
-      display.setTextSize(2);
-      display.print("t otbora:");
-      display.println(maxgradusnik);
-    }
-
-    if (pozicia == 2) {
-      display.fillRect(0, 106, 240, 159, ILI9341_WHITE);
-      display.setTextColor(ILI9341_BLACK);
-      display.setCursor(5, 106);
-      display.setTextSize(2);
-      display.print("t cube:");
-      display.println(maxcube);
-    } else {
-      display.fillRect(0, 106, 240, 159, ILI9341_BLACK);
-      display.setTextColor(ILI9341_WHITE);
-      display.setCursor(5, 106);
-      display.setTextSize(2);
-      display.print("t cube:");
-      display.println(maxcube);    
-      }
-
-    if (pozicia == 3) {
-      display.fillRect(0, 159, 240, 212, ILI9341_WHITE);
-      display.setTextColor(ILI9341_BLACK);
-      display.setCursor(5, 159);
-      display.setTextSize(2);
-      display.print("delta t:");
-      display.println(deltat);
-    } else {
-      display.fillRect(0, 159, 240, 212, ILI9341_BLACK);
-      display.setTextColor(ILI9341_WHITE);
-      display.setCursor(5, 159);
-      display.setTextSize(2);
-      display.print("delta t:");
-      display.println(deltat);
-    }
-
-    if (pozicia == 4) {
-      display.fillRect(0, 212, 240, 265, ILI9341_WHITE);
-      display.setTextColor(ILI9341_BLACK);
-      display.setCursor(5, 212);
-      display.setTextSize(2);
-      display.print("time otbora G:");
-      display.println(timeotbora);
-    } else {
-      display.fillRect(0, 212, 240, 265, ILI9341_BLACK);
-      display.setTextColor(ILI9341_WHITE);
-      display.setCursor(5, 212);
-      display.setTextSize(2);
-      display.print("time otbora G:");
-      display.println(timeotbora);
-    }
-
-    if (pozicia == 5) {
-      display.fillRect(0, 265, 240, 320, ILI9341_WHITE);
-      display.setTextColor(ILI9341_BLACK);
-      display.setCursor(5, 265);
-      display.setTextSize(2);
-      display.print("time stabil:");
-      display.println(timestabilization);
-    } else {
-      display.fillRect(0, 265, 240, 320, ILI9341_BLACK);
-      display.setTextColor(ILI9341_WHITE);
-      display.setCursor(5, 265);
-      display.setTextSize(2);
-      display.print("time stabil:");
-      display.println(timestabilization);
-    }
-    lastPosition = pozicia;
+  if (pozicia == 3) {
+    display.fillRect(0, 159, 240, 212, ILI9341_WHITE);
+    display.setTextColor(ILI9341_BLACK);
+    display.setCursor(5, 159);
+    display.setTextSize(2);
+    display.print("delta t:");
+    display.println(deltat);
+  } else {
+    display.fillRect(0, 159, 240, 212, ILI9341_BLACK);
+    display.setTextColor(ILI9341_WHITE);
+    display.setCursor(5, 159);
+    display.setTextSize(2);
+    display.print("delta t:");
+    display.println(deltat);
+  }
+  if (pozicia == 4) {
+    display.fillRect(0, 212, 240, 265, ILI9341_WHITE);
+    display.setTextColor(ILI9341_BLACK);
+    display.setCursor(5, 212);
+    display.setTextSize(2);
+    display.print("time otbora G:");
+    display.println(timeotbora);
+  } else {
+    display.fillRect(0, 212, 240, 265, ILI9341_BLACK);
+    display.setTextColor(ILI9341_WHITE);
+    display.setCursor(5, 212);
+    display.setTextSize(2);
+    display.print("time otbora G:");
+    display.println(timeotbora);
+  }
+  if (pozicia == 5) {
+    display.fillRect(0, 265, 240, 320, ILI9341_WHITE);
+    display.setTextColor(ILI9341_BLACK);
+    display.setCursor(5, 265);
+    display.setTextSize(2);
+    display.print("time stabil:");
+    display.println(timestabilization);
+  } else {
+    display.fillRect(0, 265, 240, 320, ILI9341_BLACK);
+    display.setTextColor(ILI9341_WHITE);
+    display.setCursor(5, 265);
+    display.setTextSize(2);
+    display.print("time stabil:");
+    display.println(timestabilization);
   }
 }
 

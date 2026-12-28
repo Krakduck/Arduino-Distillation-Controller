@@ -92,6 +92,9 @@ void loop() {
     otrisovkavoda();
   }
   else {
-    nastroiky(position);
+    if (position != lastPosition ) {
+      nastroiky(position);
+      lastPosition = position;
+    }
   }
 }
