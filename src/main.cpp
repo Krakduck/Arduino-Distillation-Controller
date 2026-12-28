@@ -10,7 +10,7 @@ bool lastdurationacive = true;
 
 void setup() {
   display.begin();
-  display.setRotation(0);  
+  display.setRotation(0);
   display.fillScreen(ILI9341_BLACK);
   pinMode(A0, INPUT);
   pinMode(A1, INPUT);
@@ -38,7 +38,7 @@ void loop() {
     sum2+= analogRead(A2);
   }
 
-  float noroundcelsiusgradusnik = 1.0/(1.0/298.15 + 1.0/3950.0 * log((100000.0 * (sum / 50) / (1023.0 - (sum / 50)))/100000.0)) - 273.50; //268.50
+  float noroundcelsiusgradusnik = 1.0/(1.0/298.15 + 1.0/3950.0 * log((100000.0 * (sum / 50) / (1023.0 - (sum / 50)))/100000.0)) - 273.50;
   celsiusgradusnik = round(noroundcelsiusgradusnik*10)/10.0;
 
   float noroundcelsiuscube = 1.0/(1.0/298.15 + 1.0/3950.0 * log((100000.0 * (sum1 / 50) / (1023.0 - (sum1 / 50)))/100000.0)) - 272.50;
@@ -47,7 +47,7 @@ void loop() {
   float noroundcelsiusverh = 1.0/(1.0/298.15 + 1.0/3950.0 * log((100000.0 * (sum2 / 50) / (1023.0 - (sum2 / 50)))/100000.0)) - 272.50;
   celsiusverh = round(noroundcelsiusverh*10)/10.0;
 
-  if (celsiusgradusnik < maxgradusnik) { //возможно вынсти из этого файла
+  if (celsiusgradusnik < maxgradusnik) {
     allowNewCycle = true;
   }
 
@@ -74,7 +74,7 @@ void loop() {
       drawStaticElements();
       lastnastroiactive = nastroiactive;
     }
-    
+
     if (lastSospechka != sospechka){
       pechka();
       lastSospechka = sospechka;
