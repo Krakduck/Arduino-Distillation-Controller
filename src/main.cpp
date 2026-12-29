@@ -49,9 +49,7 @@ void loop() {
     durationactive = false;
   }
 
-  if(){ 
-    miganie();
-  }
+  miganie();
 
   if (!nastroiactive) {
     if (lastnastroiactive != nastroiactive){
@@ -60,7 +58,13 @@ void loop() {
     }
 
     if (lastSospechka != sospechka){
-      pechka();
+      if (sospechka) {
+      display.drawRect(84, 300, 70, 20, ILI9341_RED);
+      digitalWrite(7,LOW);
+      } else {
+      display.drawRect(84, 300, 70, 20, ILI9341_WHITE);
+      digitalWrite(7,HIGH); //вынести в main
+      }
       lastSospechka = sospechka;
     }
 

@@ -13,7 +13,6 @@ void miganie() {
   if (!otchet && !durationactive && celsiusgradusnik>=maxgradusnik && allowNewCycle) { 
     otchet = true;
     time = millis();
-    Serial.println("Начало ожидания 20м"); 
     display.fillRect(0,47,91,30,ILI9341_BLACK);
     display.setCursor(0,47);
     display.setTextColor(ILI9341_GREEN);
@@ -28,7 +27,6 @@ void miganie() {
     ledstart = millis();
     digitalWrite(5, LOW);
     allowNewCycle = false;
-    Serial.println("Начало мигания");  
 
   }
   // Логика мигания
@@ -36,7 +34,6 @@ void miganie() {
     if (millis() - ledstart >= 172800000) { // 2 дня
         durationactive = false;
         digitalWrite(5, HIGH);
-        Serial.println("Конец мигания");
     } 
     else {
         static bool processPaused = false;
@@ -54,7 +51,6 @@ void miganie() {
                 flagotkl = true;
                 processPaused = false;
                 waitingForStableTemp = false;
-                Serial.println("Пауза завершена по времени (20 минут)");
             }
             
             // Проверяем восстановление температуры
@@ -63,13 +59,11 @@ void miganie() {
                     // Первый раз температура упала - запускаем 5-секундный таймер
                     tempOkTime = millis();
                     waitingForStableTemp = true;
-                    Serial.println("Температура восстановлена, ждем 5 секунд...");
                 }
                 else if (millis() - tempOkTime >= 5000) { // 5 секунд стабильной температуры
                     // Температура стабильно низкая 5 секунд - снимаем паузу
                     processPaused = false;
                     waitingForStableTemp = false;
-                    Serial.println("Пауза снята - температура стабилизировалась");
                 }
             }
             else {
@@ -81,9 +75,6 @@ void miganie() {
             procentotbor = 150;//250
             unsigned long cycleTime = (millis() - ledstart) % 3000;//5000
             digitalWrite(5, (cycleTime < procentotbor) ? LOW : HIGH);
-            Serial.print("отбор:");
-            Serial.print(procentotbor);
-            Serial.println("/5000");
             vivodpokazanigolov();
             glavtemp = celsiusgradusnik + deltat;
             procentotbor = 1500;//2500
@@ -92,9 +83,6 @@ void miganie() {
             vivodpokazanitela();
             unsigned long cycleTime = (millis() - ledstart) % 3000;//5000
             digitalWrite(5, (cycleTime < procentotbor) ? LOW : HIGH);
-            Serial.print("отбор:");
-            Serial.print(procentotbor);
-            Serial.println("/3000");//5000
             
             if (celsiusgradusnik > glavtemp && !processPaused) {
                 // Активируем паузу процесса
@@ -102,8 +90,6 @@ void miganie() {
                 procentotbor = procentotbor - 150;//250
                 processPaused = true;
                 waitingForStableTemp = false;
-                Serial.println("ПАУЗА: температура превышена!");
-                Serial.println(glavtemp);
             }
         }
     }

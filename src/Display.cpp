@@ -129,16 +129,6 @@ void vivodpokazanitela(){
   display.println(procentotbor/30);
 }
 
-void pechka() {
-    if (sospechka) {
-      display.drawRect(84, 300, 70, 20, ILI9341_RED);
-      digitalWrite(7,LOW);
-    } else {
-      display.drawRect(84, 300, 70, 20, ILI9341_WHITE);
-      digitalWrite(7,HIGH); //вынести в main
-    }
-}
-
 void nastroiky(int pozicia) {
   display.fillScreen(ILI9341_BLACK);
   if (pozicia == 0) {
