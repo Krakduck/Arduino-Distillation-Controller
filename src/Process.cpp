@@ -10,7 +10,7 @@ unsigned long time = 0;
 
 void miganie() {
   // Логика активации мигания
-  if (!otchet && !durationactive) { 
+  if (!otchet && !durationactive && celsiusgradusnik>=maxgradusnik && allowNewCycle) { 
     otchet = true;
     time = millis();
     Serial.println("Начало ожидания 20м"); 
@@ -46,7 +46,7 @@ void miganie() {
         
         if (processPaused) {
             // Процесс на паузе - мигаем с фиксированной частотой
-            unsigned long cycleTime = (millis() - pauseStartTime) % 1000;
+            long cycleTime = (millis() - pauseStartTime) % 1000;
             digitalWrite(5, (cycleTime < 0) ? LOW : HIGH);
             
             // Проверяем 20-минутный таймер паузы
