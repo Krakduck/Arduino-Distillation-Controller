@@ -9,3 +9,4 @@ void vivodpokazanitela();
 void nastroiky(int pozicia);
 void drawStaticElements();
 void drawOtbor();
+void drawIdle(unsigned long time);

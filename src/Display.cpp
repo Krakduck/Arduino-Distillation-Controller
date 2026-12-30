@@ -240,3 +240,12 @@ void drawOtbor(){
     display.drawRect(138, 110, 5, 40, ILI9341_WHITE);
   }
 }
+
+void drawIdle(unsigned long time){
+  display.fillRect(0,47,91,30,ILI9341_BLACK);
+  display.setCursor(0,47);
+  display.setTextColor(ILI9341_GREEN);
+  display.setTextSize(2);
+  display.print("stab:");
+  display.println((millis() - time)/1200000);
+}
