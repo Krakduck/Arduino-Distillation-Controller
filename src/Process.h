@@ -12,4 +12,3 @@ enum class ProcessState {
 extern ProcessState state;
 
 void updateProcess();
-void miganie();

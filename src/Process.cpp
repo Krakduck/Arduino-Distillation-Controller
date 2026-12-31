@@ -5,7 +5,6 @@
 
 float glavtemp = 10000;
 unsigned long ledstart = 0; 
-bool otchet = false;
 unsigned long time = 0; 
 bool processPaused = false;
 unsigned long pauseStartTime = 0; 
