@@ -1,6 +1,7 @@
 #include "Display.h"
 #include "Hardware.h"
 #include "State.h"
+#include "Process.h"
 
 unsigned long timerotbortela =0;
 unsigned long timerotborgol = 0;
@@ -231,7 +232,7 @@ void drawStaticElements() {
 }
 
 void drawOtbor(){
-  if (procentotbor > 0 && durationactive){
+  if (procentotbor > 0 && (state == ProcessState::BodyPhase || state == ProcessState::HeadsPhase)){
     display.drawRect(126, 110, 12, 5, ILI9341_RED);
     display.drawRect(138, 110, 5, 40, ILI9341_RED);
   }

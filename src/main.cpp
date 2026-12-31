@@ -7,7 +7,6 @@
 
 bool lastnastroiactive = true;
 unsigned int lastprocentotbor = 0;
-bool lastdurationacive = true;
 
 void setup() {
   display.begin();
@@ -43,13 +42,12 @@ void loop() {
     position = 5;
   }
 
-  if(procentotbor == 0 || celsiuscube == 100 || celsiusverh > maxzmeitemp||flagotkl){
+  if(state == ProcessState::Stopped|| celsiuscube == 100 || celsiusverh > maxzmeitemp){
     sospechka = false;
     voda = false;
-    durationactive = false;
   }
 
-  miganie();
+  updateProcess();
 
   if (!nastroiactive) {
     if (lastnastroiactive != nastroiactive){
@@ -68,10 +66,9 @@ void loop() {
       lastSospechka = sospechka;
     }
 
-    if (lastprocentotbor != procentotbor || lastdurationacive != durationactive){
+    if (lastprocentotbor != procentotbor){
       drawOtbor();
       lastprocentotbor = procentotbor;
-      lastdurationacive = durationactive;
     }
 
     gradusnik();

@@ -3,7 +3,6 @@
 
 extern bool sospechka;
 extern float glavtemp;
-extern bool durationactive;
 extern bool allowNewCycle;
 extern uint16_t maxzmeitemp;
 extern uint16_t maxgradusnik;
@@ -20,4 +19,3 @@ extern bool voda;
 extern float deltat;
 extern unsigned int timeotbora;
 extern unsigned int timestabilization;
-extern bool flagotkl;

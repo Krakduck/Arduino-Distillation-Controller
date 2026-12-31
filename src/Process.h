@@ -9,5 +9,7 @@ enum class ProcessState {
     Stopped
 };
 
+extern ProcessState state;
+
 void updateProcess();
 void miganie();
